@@ -23,5 +23,11 @@ jobs:
       - name: Check AndroidManifest
         run: test -f AndroidManifest.xml
 
+      - name: Count Java Files
+        run: find src -name "*.java" | wc -l
+
+      - name: Count XML Files
+        run: find res -name "*.xml" | wc -l
+
       - name: CI Completed
         run: echo "AOSP Car Settings validation successful"
