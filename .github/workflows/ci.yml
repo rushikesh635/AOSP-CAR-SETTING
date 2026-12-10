@@ -1,0 +1,27 @@
+name: AOSP Car Settings CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Check Android.bp
+        run: test -f Android.bp
+
+      - name: Check AndroidManifest
+        run: test -f AndroidManifest.xml
+
+      - name: CI Completed
+        run: echo "AOSP Car Settings validation successful"
